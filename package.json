@@ -34,8 +34,7 @@
     "node": ">=18.0.0"
   },
   "dependencies": {
-    "date-fns": "^4.1.0",
-    "nanoid": "^3.3.4"
+    "date-fns": "^4.1.0"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
