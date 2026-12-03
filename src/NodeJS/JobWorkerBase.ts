@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-condition */
 import { add, addDays, isEqual, sub } from "date-fns";
-import { nanoid } from "nanoid";
+import { randomBytes } from "node:crypto";
 import type { IJob } from "./Generated/IJob";
 import type { IJobRepository } from "./Generated/IJobRepository";
 import { JobState } from "./Generated/JobState";
@@ -125,7 +125,8 @@ export abstract class JobWorkerBase<TParams, TResult> implements IJobWorkerBase<
    */
   public async executeAsync(stoppingToken: AbortSignal): Promise<void> {
     this.cancellationToken = stoppingToken;
-    const runnerId = nanoid(7);
+    // 7 URL-safe characters (A-Za-z0-9_-) with 42 bits of randomness, the same as nanoid(7)
+    const runnerId = randomBytes(6).toString("base64url").slice(0, 7);
     this.runnerName = `${this.getRunnerName()}-${runnerId}`;
 
     await this.delay(this.settings.initialDelaySeconds, stoppingToken);
@@ -241,7 +242,7 @@ export abstract class JobWorkerBase<TParams, TResult> implements IJobWorkerBase<
 
       this.baseLogger.error({ err }, "Error checking for next job: %s", (err as Error).message);
 
-      throw new Error(`Unable to start a new job: ${(err as Error).message}`);
+      throw new Error(`Unable to start a new job: ${(err as Error).message}`, { cause: err });
     }
   }
 
@@ -320,7 +321,7 @@ export abstract class JobWorkerBase<TParams, TResult> implements IJobWorkerBase<
         await this.addInitialJob(settings, cancellationToken);
       } catch (err) {
         this.baseLogger.fatal({ err }, `Unable to create initial job: ${(err as Error).message}`);
-        throw new Error("Unable to create initial job.");
+        throw new Error("Unable to create initial job.", { cause: err });
       }
     }
 

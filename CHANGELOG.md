@@ -1,3 +1,9 @@
+## [4.0.1](https://github.com/droidsolutions/job-service/compare/v4.0.0...v4.0.1) (2026-12-03)
+
+### Bug Fixes
+
+* attach the original error as cause when rethrowing in JobWorkerBase ([f284609](https://github.com/droidsolutions/job-service/commit/f2846094cd4f590453489bf5c4e80e76eb6ba117))
+
 # [4.0.0](https://github.com/droidsolutions/job-service/compare/v3.6.0...v4.0.0) (2026-05-21)
 
 
