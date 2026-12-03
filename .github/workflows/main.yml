@@ -76,6 +76,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false # otherwise git pushes with GITHUB_TOKEN, which the ruleset on main rejects
       - name: Use Node.js
         uses: actions/setup-node@v7
         with:
@@ -94,7 +96,9 @@ jobs:
           path: dist/
       - name: Semantic Release
         env:
-          # GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          # Used for the release commit push and GitHub releases; its owner may bypass the ruleset on main
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          # Used to publish the NuGet package to the GitHub registry
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
         run: npx semantic-release
