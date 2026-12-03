@@ -241,7 +241,7 @@ export abstract class JobWorkerBase<TParams, TResult> implements IJobWorkerBase<
 
       this.baseLogger.error({ err }, "Error checking for next job: %s", (err as Error).message);
 
-      throw new Error(`Unable to start a new job: ${(err as Error).message}`);
+      throw new Error(`Unable to start a new job: ${(err as Error).message}`, { cause: err });
     }
   }
 
@@ -320,7 +320,7 @@ export abstract class JobWorkerBase<TParams, TResult> implements IJobWorkerBase<
         await this.addInitialJob(settings, cancellationToken);
       } catch (err) {
         this.baseLogger.fatal({ err }, `Unable to create initial job: ${(err as Error).message}`);
-        throw new Error("Unable to create initial job.");
+        throw new Error("Unable to create initial job.", { cause: err });
       }
     }
 
