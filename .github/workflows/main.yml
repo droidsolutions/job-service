@@ -52,7 +52,10 @@ jobs:
           - 5432:5432
     steps:
       - uses: actions/checkout@v7
-      - run: dotnet test /p:CollectCoverage=true
+      - run: dotnet test --solution DroidSolutions.Oss.JobService.sln --coverlet --coverlet-output-format lcov --results-directory "$GITHUB_WORKSPACE/coverage"
+      # coverlet.MTP writes one report per test project and cannot merge them. Coveralls sums the hits of a file
+      # that appears more than once, so concatenating is enough. awk 1 adds the newline the reports end without.
+      - run: awk 1 coverage/coverage.*.info > coverage/coverage.info
       - name: publish coverage report to coveralls.io
         uses: coverallsapp/github-action@v2.3.8
         with:
