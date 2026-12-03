@@ -1,5 +1,5 @@
 name: Dependabot Workflow
-on: pull_request_target
+on: pull_request
 
 permissions:
   pull-requests: write
@@ -8,8 +8,8 @@ permissions:
 jobs:
   dependabot:
     runs-on: ubuntu-latest
-    # Always check the actor is Dependabot to prevent your workflow from failing on non-Dependabot PRs
-    if: ${{ github.actor == 'dependabot[bot]' }}
+    # Only run for PRs opened by Dependabot, regardless of who pushes to or re-runs them
+    if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}
     steps:
       - name: Dependabot metadata
         id: metadata
