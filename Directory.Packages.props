@@ -4,9 +4,9 @@
   </PropertyGroup>
 
   <ItemGroup Label="Analyzers">
-    <PackageVersion Include="Roslynator.Analyzers" Version="5.0.1" />
-    <PackageVersion Include="Roslynator.CodeAnalysis.Analyzers" Version="5.0.1" />
-    <PackageVersion Include="Roslynator.Formatting.Analyzers" Version="5.0.1" />
+    <PackageVersion Include="Roslynator.Analyzers" Version="5.1.0" />
+    <PackageVersion Include="Roslynator.CodeAnalysis.Analyzers" Version="5.1.0" />
+    <PackageVersion Include="Roslynator.Formatting.Analyzers" Version="5.1.0" />
     <PackageVersion Include="StyleCop.Analyzers" Version="1.3.180" />
   </ItemGroup>
 
